@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PROJECT THOMAS</title>
+
+<style>
+body {
+  background-color: #0b1118;
+  color: #dce8e8;
+  font-family: Consolas, monospace;
+  padding: 30px;
+}
+
+h1 {
+  color: #54e39a;
+  letter-spacing: 4px;
+}
+
+.card {
+  background: #17232c;
+  border: 1px solid #54e39a;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+button {
+  background: #173b2d;
+  color: #70f0a9;
+  border: 1px solid #54e39a;
+  padding: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PROJECT THOMAS</h1>
+<p>PERSONAL TECHNOLOGY DATABASE // 2026</p>
+
+<h2>Welcome, Agent.</h2>
+<p>You have been granted access to a restricted database.</p>
+
+<div class="card">
+<h3>01 // SYSTEM FILES</h3>
+<p>Explore the classified files.</p>
+<button onclick="show('files')">OPEN FILES</button>
+<p id="files" class="hidden">
+File 001: Technology<br>
+File 002: Artificial Intelligence<br>
+File 003: Computer Systems
+</p>
+</div>
+
+<div class="card">
+<h3>02 // DIGITAL LAB</h3>
+<p>Experiments and technological discoveries.</p>
+<button onclick="show('lab')">ENTER LAB</button>
+<p id="lab" class="hidden">
+Welcome to the Digital Lab. More experiments coming soon.
+</p>
+</div>
+
+<div class="card">
+<h3>03 // ENCRYPTED MESSAGE</h3>
+<p>An encrypted message has been discovered.</p>
+<button onclick="show('cipher')">VIEW MESSAGE</button>
+<p id="cipher" class="hidden">
+ENCRYPTED MESSAGE: [YOUR VIC CIPHER GOES HERE]
+</p>
+</div>
+
+<div class="card">
+<h3>04 // SYSTEM LOGS</h3>
+<button onclick="show('logs')">ACCESS LOGS</button>
+<p id="logs" class="hidden">
+17/12/2026: Project initialized.<br>
+24/12/2026: Special delivery scheduled.
+</p>
+</div>
+
+<script>
+function show(id) {
+  document.getElementById(id).classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>

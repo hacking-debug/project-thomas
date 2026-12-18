@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -118,8 +117,6 @@ border-radius:8px;
 
 .alertBox h2{color:#e6c66b}
 
-/* SECRET CHRISTMAS TAKEOVER */
-
 #communistTakeover{
 position:fixed;
 inset:0;
@@ -160,10 +157,7 @@ text-shadow:4px 4px black;
 font-weight:bold;
 }
 
-.star{
-font-size:65px;
-color:gold;
-}
+.star{font-size:65px;color:gold}
 
 .snow{
 position:fixed;
@@ -216,13 +210,10 @@ body{padding:12px}
 <button onclick="openSection('logs')">LOGS</button>
 </nav>
 
-<!-- HOME -->
-
 <section id="home">
 <div class="card">
 <h2>MISSION CONTROL</h2>
 <p>Welcome to your personal technology headquarters.</p>
-
 <p class="status">DATABASE: ACTIVE</p>
 <p class="status">SECURITY: ENABLED</p>
 <p class="status">AGENT STATUS: AUTHORIZED</p>
@@ -247,8 +238,6 @@ body{padding:12px}
 </div>
 </div>
 </section>
-
-<!-- FILES -->
 
 <section id="files" class="hidden">
 <div class="card">
@@ -299,8 +288,6 @@ body{padding:12px}
 </div>
 </section>
 
-<!-- DIGITAL LAB -->
-
 <section id="lab" class="hidden">
 <div class="card">
 <h2>02 // DIGITAL LAB</h2>
@@ -322,8 +309,6 @@ body{padding:12px}
 <p id="randomOutput" class="status"></p>
 </div>
 </section>
-
-<!-- VIC CIPHER -->
 
 <section id="cipher" class="hidden">
 <div class="card">
@@ -376,8 +361,6 @@ body{padding:12px}
 </div>
 </section>
 
-<!-- LOGS -->
-
 <section id="logs" class="hidden">
 <div class="card">
 <h2>04 // SYSTEM LOGS</h2>
@@ -412,8 +395,6 @@ PROJECT THOMAS // 2026
 <p>END OF TRANSMISSION</p>
 </footer>
 
-<!-- RANDOM SYSTEM FAILURE -->
-
 <div id="systemAlert" class="hidden">
 <div class="alertBox">
 <p class="warning">⚠ PRIORITY SYSTEM ALERT</p>
@@ -424,20 +405,14 @@ PROJECT THOMAS // 2026
 </div>
 </div>
 
-<!-- SECRET CHRISTMAS TAKEOVER -->
-
 <div id="communistTakeover">
 <div class="takeoverBox">
 
 <div class="star">★</div>
 
-<h1 class="sovietTitle">
-THE GREAT CHRISTMAS REVOLUTION
-</h1>
+<h1 class="sovietTitle">THE GREAT CHRISTMAS REVOLUTION</h1>
 
-<h2 style="color:white">
-COMRADE THOMAS!
-</h2>
+<h2 style="color:white">COMRADE THOMAS!</h2>
 
 <p style="font-size:22px;color:#ffdf55">
 THE NORTH POLE HAS BEEN NATIONALIZED.
@@ -445,43 +420,22 @@ THE NORTH POLE HAS BEEN NATIONALIZED.
 
 <hr style="border:2px solid gold">
 
-<h2 style="color:white">
-EMERGENCY DECREE No. 1225
-</h2>
+<h2 style="color:white">EMERGENCY DECREE No. 1225</h2>
 
 <p style="font-size:18px">
 BY ORDER OF THE SUPREME CHRISTMAS COUNCIL:
 </p>
 
-<p>
-1. ALL PRESENTS NOW BELONG TO THE COLLECTIVE.
-</p>
-
-<p>
-2. SANTA CLAUS HAS BEEN APPOINTED MINISTER OF WINTER.
-</p>
-
-<p>
-3. ALL CHRISTMAS COOKIES SHALL BE DISTRIBUTED EQUALLY.
-</p>
-
-<p>
-4. THE CHRISTMAS TREE IS NOW STATE PROPERTY.
-</p>
-
-<p>
-5. RUDOLPH HAS BEEN PROMOTED TO GENERAL SECRETARY.
-</p>
+<p>1. ALL PRESENTS NOW BELONG TO THE COLLECTIVE.</p>
+<p>2. SANTA CLAUS HAS BEEN APPOINTED MINISTER OF WINTER.</p>
+<p>3. ALL CHRISTMAS COOKIES SHALL BE DISTRIBUTED EQUALLY.</p>
+<p>4. THE CHRISTMAS TREE IS NOW STATE PROPERTY.</p>
+<p>5. RUDOLPH HAS BEEN PROMOTED TO GENERAL SECRETARY.</p>
 
 <hr style="border:2px solid gold">
 
-<h1 style="color:#ffdf55">
-☭ MERRY COMMUNIST CHRISTMAS ☭
-</h1>
-
-<h2 style="color:white">
-WORKERS OF THE NORTH POLE, UNITE!
-</h2>
+<h1 style="color:#ffdf55">☭ MERRY COMMUNIST CHRISTMAS ☭</h1>
+<h2 style="color:white">WORKERS OF THE NORTH POLE, UNITE!</h2>
 
 <div class="star">★ ★ ★</div>
 
@@ -668,6 +622,7 @@ let faultsFixed=0;
 let faultCount=0;
 let faultActive=false;
 let nextFaultTimer;
+let faultQueue=[];
 
 const faultTypes=[
 
@@ -699,12 +654,33 @@ type:"number"
 
 ];
 
+// Shuffle the four faults.
+// Every fault appears once before the next cycle begins.
+
+function refillFaultQueue(){
+
+faultQueue=[...faultTypes];
+
+for(let i=faultQueue.length-1;i>0;i--){
+
+const j=Math.floor(Math.random()*(i+1));
+
+[faultQueue[i],faultQueue[j]]=
+[faultQueue[j],faultQueue[i]];
+
+}
+
+}
+
 function scheduleFault(){
+
 clearTimeout(nextFaultTimer);
+
 nextFaultTimer=setTimeout(
 triggerFault,
 35000+Math.random()*60000
 );
+
 }
 
 function triggerFault(){
@@ -714,9 +690,11 @@ if(faultActive)return;
 faultActive=true;
 faultCount++;
 
-const fault=faultTypes[
-Math.floor(Math.random()*faultTypes.length)
-];
+if(faultQueue.length===0){
+refillFaultQueue();
+}
+
+const fault=faultQueue.shift();
 
 $("systemAlert").classList.remove("hidden");
 $("alertTitle").textContent=fault.title;
@@ -732,6 +710,7 @@ $("monitorText").textContent="WARNING: "+fault.title;
 log("SYSTEM FAULT: "+fault.title);
 
 buildRepair(fault);
+
 }
 
 function buildRepair(fault){
@@ -746,9 +725,11 @@ area.innerHTML=`
 `;
 
 $("repairButton").onclick=()=>{
+
 checkRepair(
 $("repairInput").value.trim().toUpperCase()==="GREEN-42"
 );
+
 };
 
 }
@@ -792,10 +773,12 @@ $("sumChoices").appendChild(b);
 });
 
 $("repairButton").onclick=()=>{
+
 checkRepair(
 selected.length===3&&
 selected.reduce((a,x)=>a+x,0)===15
 );
+
 };
 
 }
@@ -808,6 +791,7 @@ fault.values.forEach(v=>{
 
 const b=document.createElement("button");
 b.textContent=v;
+
 b.onclick=()=>checkRepair(v==="BETA42");
 
 $("oddChoices").appendChild(b);
@@ -824,23 +808,29 @@ area.innerHTML=`
 `;
 
 $("repairButton").onclick=()=>{
+
 checkRepair($("repairInput").value.trim()==="48");
+
 };
 
 }
+
 }
 
 function checkRepair(correct){
 
 if(correct){
 
-$("eventStatus").textContent="REPAIR ACCEPTED. RESTORING SYSTEM...";
+$("eventStatus").textContent=
+"REPAIR ACCEPTED. RESTORING SYSTEM...";
+
 $("repairArea").querySelectorAll("button,input")
 .forEach(el=>el.disabled=true);
 
 setTimeout(()=>{
 
 $("systemAlert").classList.add("hidden");
+
 faultActive=false;
 faultsFixed++;
 
@@ -864,6 +854,7 @@ scheduleFault();
 $("eventStatus").textContent="REPAIR FAILED. TRY AGAIN.";
 
 }
+
 }
 
 // SECRET CHRISTMAS COMMUNIST EASTER EGG
@@ -915,8 +906,6 @@ setTimeout(()=>snow.remove(),10000);
 
 }
 
-// Detect the secret word anywhere on the page.
-
 function checkSecret(value){
 
 if(secretTriggered)return;
@@ -927,8 +916,6 @@ activateRevolution();
 
 }
 
-// Detect typing in every input, textarea and editable element.
-
 document.addEventListener("input",function(e){
 
 if(e.target.matches("input,textarea,[contenteditable='true']")){
@@ -936,8 +923,6 @@ checkSecret(e.target.value||e.target.innerText||"");
 }
 
 });
-
-// Also detect typing across the entire website.
 
 document.addEventListener("keydown",function(e){
 
@@ -955,8 +940,6 @@ typedBuffer=typedBuffer.slice(0,-1);
 
 });
 
-// Secret final interaction
-
 function acknowledgeRevolution(){
 
 $("revolutionMessage").innerHTML=
@@ -968,8 +951,10 @@ log("Agent accepted Christmas decree.");
 
 // START SYSTEM
 
+refillFaultQueue();
 scheduleFault();
 
 </script>
 </body>
 </html>
+

@@ -1,118 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROJECT THOMAS</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  background: #080e14;
-  color: #dce8e8;
-  font-family: Consolas, monospace;
-  padding: 20px;
-  max-width: 950px;
-  margin: auto;
-}
-
-h1, h2 { color: #54e39a; letter-spacing: 2px; }
-h3 { color: #70f0a9; }
-
-header {
-  border-bottom: 1px solid #54e39a;
-  padding-bottom: 18px;
-}
-
-.card {
-  background: #121e28;
-  border: 1px solid #285b43;
-  padding: 20px;
-  margin: 18px 0;
-  border-radius: 8px;
-}
-
-.panel {
-  background: #09151c;
-  border-left: 3px solid #54e39a;
-  padding: 15px;
-  margin-top: 15px;
-}
-
-button {
-  background: #173b2d;
-  color: #70f0a9;
-  border: 1px solid #54e39a;
-  padding: 12px;
-  margin: 5px 3px;
-  cursor: pointer;
-  font-family: inherit;
-  border-radius: 4px;
-}
-
-button:hover { background: #285c43; }
-
-input, textarea {
-  display: block;
-  background: #080e14;
-  color: #70f0a9;
-  border: 1px solid #54e39a;
-  padding: 12px;
-  font-family: inherit;
-  width: 100%;
-  max-width: 500px;
-  margin: 10px 0;
-}
-
-textarea { min-height: 75px; }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 20px 0;
-}
-
-nav button { flex: 1; }
-
-.hidden { display: none !important; }
-
-.status { color: #54e39a; }
-.warning { color: #e6c66b; }
-.muted { color: #8da9a0; font-size: 12px; }
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-top: 15px;
-  text-align: center;
-}
-
-td, th {
-  border: 1px solid #285b43;
-  padding: 8px;
-}
-
-th { color: #54e39a; }
-
-footer {
-  text-align: center;
-  color: #54e39a;
-  border-top: 1px solid #285b43;
-  padding: 20px;
-  margin-top: 30px;
-}
-
+*{box-sizing:border-box}
+:root{--green:#54e39a;--bright:#70f0a9;--bg:#080e14;--panel:#121e28;--line:#285b43}
+body{background:var(--bg);color:#dce8e8;font-family:Consolas,monospace;padding:20px;max-width:950px;margin:auto}
+h1,h2{color:var(--green);letter-spacing:2px}
+h3{color:var(--bright)}
+header{border-bottom:1px solid var(--green);padding-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px;margin:18px 0;border-radius:8px}
+.panel{background:#09151c;border-left:3px solid var(--green);padding:15px;margin-top:15px}
+button{background:#173b2d;color:var(--bright);border:1px solid var(--green);padding:12px;margin:5px 3px;cursor:pointer;font-family:inherit;border-radius:4px}
+button:hover{background:#285c43}
+button:disabled{opacity:.45;cursor:not-allowed}
+input{display:block;background:var(--bg);color:var(--bright);border:1px solid var(--green);padding:12px;font-family:inherit;width:100%;max-width:500px;margin:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0}
+nav button{flex:1}
+.hidden{display:none!important}
+.status{color:var(--green)}
+.warning{color:#e6c66b}
+.muted{color:#8da9a0;font-size:12px}
+footer{text-align:center;color:var(--green);border-top:1px solid var(--line);padding:20px;margin-top:30px}
+#systemAlert{position:fixed;inset:0;background:#020609ed;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
+.alertBox{width:min(600px,100%);background:#101b22;border:2px solid #e6c66b;padding:24px;border-radius:8px;box-shadow:0 0 35px #e6c66b33}
+.alertBox h2{color:#e6c66b}
+.alertBox input{max-width:100%}
+@media(max-width:600px){body{padding:12px}.card{padding:14px}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>PROJECT THOMAS</h1>
 <p>PERSONAL TECHNOLOGY DATABASE // 2026</p>
-<p class="status">● SYSTEM ONLINE</p>
+<p class="status" id="headerStatus">● SYSTEM ONLINE</p>
 <p class="muted">AUTHORIZED PERSONNEL ONLY</p>
 </header>
 
@@ -128,19 +47,14 @@ footer {
 <button onclick="openSection('logs')">LOGS</button>
 </nav>
 
-<!-- HOME -->
-
 <section id="home">
 <div class="card">
 <h2>MISSION CONTROL</h2>
 <p>Welcome to your personal technology headquarters.</p>
-
 <p class="status">DATABASE: ACTIVE</p>
 <p class="status">SECURITY: ENABLED</p>
 <p class="status">AGENT STATUS: AUTHORIZED</p>
-
 <h3>AVAILABLE DEPARTMENTS</h3>
-
 <button onclick="openSection('files')">ACCESS FILES</button>
 <button onclick="openSection('lab')">ENTER LAB</button>
 <button onclick="openSection('cipher')">START CIPHER MISSION</button>
@@ -148,14 +62,17 @@ footer {
 
 <div class="panel">
 <h3>MISSION BRIEFING</h3>
-<p>Four departments are available.</p>
 <p>Explore the database, experiment with technology and investigate an intercepted message.</p>
 <p class="status">YOUR MISSION BEGINS NOW.</p>
 </div>
+
+<div class="panel">
+<h3>LIVE SYSTEM MONITOR</h3>
+<p id="monitorText" class="status">All systems functioning normally.</p>
+<p class="muted">SYSTEM FAULTS MAY OCCUR WITHOUT WARNING. AGENT REPAIR REQUIRED.</p>
+</div>
 </div>
 </section>
-
-<!-- FILES -->
 
 <section id="files" class="hidden">
 <div class="card">
@@ -169,14 +86,13 @@ footer {
 <div id="file001" class="panel hidden">
 <h3>FILE 001 // TECHNOLOGY</h3>
 <p>CLASSIFICATION: LEVEL 1</p>
-<p>Technology is the application of scientific knowledge to solve problems and create useful tools.</p>
-<p>It has transformed communication, transportation and scientific discovery.</p>
+<p>Technology is the application of scientific knowledge to solve problems and create useful tools. It has transformed communication, transportation and scientific discovery.</p>
 <button onclick="show('question001')">TEST YOUR KNOWLEDGE</button>
 <div id="question001" class="hidden">
-<p>Which of these is an example of technology?</p>
-<button onclick="quiz(this,'correct001',false)">A. A natural river</button>
-<button onclick="quiz(this,'correct001',true)">B. A computer</button>
-<button onclick="quiz(this,'correct001',false)">C. A mountain</button>
+<p>Which is an example of technology?</p>
+<button onclick="quiz('correct001',false)">A. A natural river</button>
+<button onclick="quiz('correct001',true)">B. A computer</button>
+<button onclick="quiz('correct001',false)">C. A mountain</button>
 <p id="correct001" class="status"></p>
 </div>
 </div>
@@ -184,14 +100,13 @@ footer {
 <div id="file002" class="panel hidden">
 <h3>FILE 002 // ARTIFICIAL INTELLIGENCE</h3>
 <p>CLASSIFICATION: LEVEL 2</p>
-<p>Artificial Intelligence allows computers to perform tasks that normally require human intelligence.</p>
-<p>AI can recognize patterns, analyze information and solve complex problems.</p>
+<p>Artificial Intelligence allows computers to perform tasks that normally require human intelligence. AI can recognize patterns, analyze information and solve complex problems.</p>
 <button onclick="show('question002')">TEST YOUR KNOWLEDGE</button>
 <div id="question002" class="hidden">
 <p>What does AI stand for?</p>
-<button onclick="quiz(this,'correct002',false)">Advanced Internet</button>
-<button onclick="quiz(this,'correct002',true)">Artificial Intelligence</button>
-<button onclick="quiz(this,'correct002',false)">Automated Information</button>
+<button onclick="quiz('correct002',false)">Advanced Internet</button>
+<button onclick="quiz('correct002',true)">Artificial Intelligence</button>
+<button onclick="quiz('correct002',false)">Automated Information</button>
 <p id="correct002" class="status"></p>
 </div>
 </div>
@@ -199,21 +114,18 @@ footer {
 <div id="file003" class="panel hidden">
 <h3>FILE 003 // COMPUTER SYSTEMS</h3>
 <p>CLASSIFICATION: LEVEL 3</p>
-<p>A computer system combines hardware and software to process information.</p>
-<p>Hardware is the physical equipment. Software provides the instructions.</p>
+<p>A computer system combines hardware and software to process information. Hardware is the physical equipment. Software provides the instructions.</p>
 <button onclick="show('question003')">TEST YOUR KNOWLEDGE</button>
 <div id="question003" class="hidden">
 <p>Which is hardware?</p>
-<button onclick="quiz(this,'correct003',true)">A keyboard</button>
-<button onclick="quiz(this,'correct003',false)">A web browser</button>
-<button onclick="quiz(this,'correct003',false)">An operating system</button>
+<button onclick="quiz('correct003',true)">A keyboard</button>
+<button onclick="quiz('correct003',false)">A web browser</button>
+<button onclick="quiz('correct003',false)">An operating system</button>
 <p id="correct003" class="status"></p>
 </div>
 </div>
 </div>
 </section>
-
-<!-- DIGITAL LAB -->
 
 <section id="lab" class="hidden">
 <div class="card">
@@ -222,12 +134,9 @@ footer {
 
 <h3>EXPERIMENT 001 // CAESAR CODE MACHINE</h3>
 <p>Enter a message and shift its letters by three places.</p>
-
 <input id="labInput" placeholder="Enter a message">
-
 <button onclick="labCode(3)">ENCRYPT</button>
 <button onclick="labCode(-3)">DECRYPT</button>
-
 <div class="panel">
 <p>OUTPUT:</p>
 <p id="labOutput" class="status">AWAITING INPUT...</p>
@@ -235,7 +144,6 @@ footer {
 
 <h3>EXPERIMENT 002 // NUMBER DETECTOR</h3>
 <p>Enter a number to discover whether it is prime.</p>
-
 <input id="primeInput" type="number" placeholder="Enter a number">
 <button onclick="checkPrime()">ANALYZE NUMBER</button>
 <p id="primeOutput" class="status"></p>
@@ -243,22 +151,18 @@ footer {
 <h3>EXPERIMENT 003 // RANDOM CODE GENERATOR</h3>
 <button onclick="generateCode()">GENERATE SECRET CODE</button>
 <p id="randomOutput" class="status"></p>
-
 </div>
 </section>
-
-<!-- VIC CIPHER -->
 
 <section id="cipher" class="hidden">
 <div class="card">
 <h2>03 // VIC CIPHER CHALLENGE</h2>
 <p class="warning">CLASSIFICATION: TOP SECRET</p>
-
 <p>An intercepted numerical message has been recovered.</p>
 
 <div class="panel">
 <h3>INTERCEPTED MESSAGE</h3>
-<h2 style="letter-spacing:3px; overflow-wrap:anywhere;">
+<h2 style="letter-spacing:3px;overflow-wrap:anywhere">
 735363154988919556171383841
 </h2>
 <p class="muted">ENCRYPTED NUMERICAL TRANSMISSION</p>
@@ -266,7 +170,6 @@ footer {
 
 <h3>YOUR KEYCARD</h3>
 <p>A separate keycard has been recovered. Its information is required to decode the message.</p>
-
 <button onclick="show('keycard')">OPEN KEYCARD</button>
 
 <div id="keycard" class="panel hidden">
@@ -278,38 +181,29 @@ footer {
 </div>
 
 <h3>MISSION CLUES</h3>
-
 <button onclick="show('clue1')">CLUE 001</button>
 <button onclick="show('clue2')">CLUE 002</button>
 <button onclick="show('clue3')">CLUE 003</button>
 
 <div id="clue1" class="panel hidden">
 <h3>CLUE 001 // THE ALPHABET</h3>
-<p>The keyword THOMAS is used to create a mixed alphabet.</p>
-<p>Write THOMAS first, then add the remaining unused letters of the alphabet.</p>
+<p>The keyword THOMAS is used to create a mixed alphabet. Write THOMAS first, then add the remaining unused letters of the alphabet.</p>
 </div>
 
 <div id="clue2" class="panel hidden">
 <h3>CLUE 002 // THE CHECKERBOARD</h3>
-<p>The first row has eight letters and two empty spaces.</p>
-<p>The empty columns are numbered 2 and 6.</p>
-<p>The next two rows begin with the identifiers 2 and 6.</p>
+<p>The first row has eight letters and two empty spaces. The empty columns are numbered 2 and 6. The next two rows begin with the identifiers 2 and 6.</p>
 </div>
 
 <div id="clue3" class="panel hidden">
 <h3>CLUE 003 // NUMERICAL KEY</h3>
-<p>First reverse the numerical over-encryption.</p>
-<p>Subtract the repeating key digits 31415, one digit at a time, using modulo 10.</p>
-<p>Then use the checkerboard to convert the numbers back into letters.</p>
+<p>First reverse the numerical over-encryption. Subtract the repeating key digits 31415, one digit at a time, using modulo 10. Then use the checkerboard to convert the numbers back into letters.</p>
 </div>
 
 <h3>DECRYPTION TERMINAL</h3>
 <p>Enter the decoded message below. Ignore spaces between words.</p>
-
 <input id="cipherAnswer" placeholder="ENTER DECODED MESSAGE">
-
 <button onclick="solveCipher()">SUBMIT SOLUTION</button>
-
 <p id="cipherResult" class="status"></p>
 
 <div id="victory" class="panel hidden">
@@ -325,22 +219,21 @@ footer {
 </div>
 </section>
 
-<!-- LOGS -->
-
 <section id="logs" class="hidden">
 <div class="card">
 <h2>04 // SYSTEM LOGS</h2>
 <p>Official records of Project Thomas.</p>
-
 <button onclick="show('records')">OPEN RECORDS</button>
 
 <div id="records" class="panel hidden">
+<div id="logEntries">
 <p>[17/12/2026] Project initialized.</p>
 <p>[18/12/2026] Database established.</p>
 <p>[19/12/2026] Digital laboratory activated.</p>
 <p>[20/12/2026] Encryption system installed.</p>
 <p>[23/12/2026] Security systems activated.</p>
 <p>[24/12/2026] Special delivery scheduled.</p>
+</div>
 <p class="status">END OF RECORDS.</p>
 </div>
 
@@ -350,7 +243,7 @@ footer {
 <p>Database: Operational</p>
 <p>Encryption: Operational</p>
 <p>Access control: Active</p>
-<p class="status">NO SYSTEM ERRORS DETECTED.</p>
+<p id="securityStatus" class="status">NO SYSTEM ERRORS DETECTED.</p>
 </div>
 </div>
 </section>
@@ -360,197 +253,439 @@ PROJECT THOMAS // 2026
 <p>END OF TRANSMISSION</p>
 </footer>
 
+<!-- SYSTEM FAILURE POPUP -->
+<div id="systemAlert" class="hidden" role="dialog" aria-modal="true">
+<div class="alertBox">
+<p class="warning">⚠ PRIORITY SYSTEM ALERT // AGENT ACTION REQUIRED</p>
+<h2 id="alertTitle">SYSTEM FAILURE DETECTED</h2>
+<p id="faultDescription"></p>
+<div id="repairArea"></div>
+<p id="eventStatus" class="warning"></p>
+<p class="muted">Repair the fault to restore normal operation.</p>
+</div>
+</div>
+
 <script>
 
 // NAVIGATION
 
-function openSection(id) {
-  document.querySelectorAll("section").forEach(section => {
-    section.classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo(0,0);
+const $ = id => document.getElementById(id);
+
+function openSection(id){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+$(id).classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-// SHOW AND HIDE
-
-function show(id) {
-  document.getElementById(id).classList.toggle("hidden");
+function show(id){
+$(id).classList.toggle("hidden");
 }
 
-// SYSTEM FILES
-
-function showFile(id) {
-  ["file001","file002","file003"].forEach(file => {
-    document.getElementById(file).classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
+function showFile(id){
+["file001","file002","file003"].forEach(f=>$(f).classList.add("hidden"));
+$(id).classList.remove("hidden");
 }
 
 // QUIZZES
 
-function quiz(button, resultId, correct) {
-  const result = document.getElementById(resultId);
-  result.textContent = correct
-    ? "CORRECT. KNOWLEDGE VERIFIED."
-    : "INCORRECT. TRY AGAIN.";
+function quiz(resultId,correct){
+$(resultId).textContent=correct
+?"CORRECT. KNOWLEDGE VERIFIED."
+:"INCORRECT. TRY AGAIN.";
 }
 
-// CAESAR CODE LAB
+// CAESAR CODE
 
-function labCode(shift) {
-  const message = document.getElementById("labInput").value;
+function labCode(shift){
+const message=$("labInput").value;
 
-  if (!message.trim()) {
-    document.getElementById("labOutput").textContent =
-      "ERROR: ENTER A MESSAGE.";
-    return;
-  }
+if(!message.trim()){
+$("labOutput").textContent="ERROR: ENTER A MESSAGE.";
+return;
+}
 
-  const result = message.replace(/[a-z]/gi, letter => {
-    const base = letter === letter.toUpperCase() ? 65 : 97;
-    return String.fromCharCode(
-      (letter.charCodeAt(0)-base+shift+26)%26+base
-    );
-  });
-
-  document.getElementById("labOutput").textContent = result;
+$("labOutput").textContent=message.replace(/[a-z]/gi,l=>{
+const b=l===l.toUpperCase()?65:97;
+return String.fromCharCode(
+(l.charCodeAt(0)-b+shift+26)%26+b
+);
+});
 }
 
 // PRIME NUMBER DETECTOR
 
-function checkPrime() {
-  const n = Number(document.getElementById("primeInput").value);
-  let prime = Number.isInteger(n) && n >= 2;
+function checkPrime(){
+const raw=$("primeInput").value;
+const n=Number(raw);
+let prime=Number.isInteger(n)&&n>=2;
 
-  for (let i=2; i<=Math.sqrt(n); i++) {
-    if (n%i===0) prime = false;
-  }
+for(let i=2;i<=Math.sqrt(n);i++){
+if(n%i===0)prime=false;
+}
 
-  document.getElementById("primeOutput").textContent =
-    !Number.isInteger(n) || n<2
-    ? "ENTER AN INTEGER GREATER THAN 1."
-    : prime ? n+" IS PRIME." : n+" IS NOT PRIME.";
+$("primeOutput").textContent=
+raw===""||!Number.isInteger(n)||n<2
+?"ENTER AN INTEGER GREATER THAN 1."
+:prime?n+" IS PRIME."
+:n+" IS NOT PRIME.";
 }
 
 // RANDOM CODE
 
-function generateCode() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let code = "";
+function generateCode(){
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let code="";
 
-  for (let i=0; i<12; i++) {
-    code += chars[Math.floor(Math.random()*chars.length)];
-  }
-
-  document.getElementById("randomOutput").textContent =
-    "GENERATED CODE: "+code;
+for(let i=0;i<12;i++){
+code+=chars[Math.floor(Math.random()*chars.length)];
 }
 
-// VIC-STYLE STRADDLING CHECKERBOARD
+$("randomOutput").textContent="GENERATED CODE: "+code;
+}
 
-const keyword = "THOMAS";
-const numericKey = "31415";
-const mixedAlphabet = [...new Set(keyword + "ABCDEFGHIJKLMNOPQRSTUVWXYZ")].join("");
+// VIC CIPHER
 
-const topLetters = mixedAlphabet.slice(0,8);
-const middleLetters = mixedAlphabet.slice(8,18);
-const bottomLetters = mixedAlphabet.slice(18,26);
+const keyword="THOMAS";
+const numericKey="31415";
 
-const topColumns = [0,1,3,4,5,7,8,9];
+const mixedAlphabet=[
+...new Set(keyword+"ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+].join("");
 
-const encodeMap = {};
-const decodeMap = {};
+const topLetters=mixedAlphabet.slice(0,8);
+const middleLetters=mixedAlphabet.slice(8,18);
+const bottomLetters=mixedAlphabet.slice(18,26);
 
-topLetters.split("").forEach((letter,i) => {
-  const code = String(topColumns[i]);
-  encodeMap[letter] = code;
-  decodeMap[code] = letter;
+const topColumns=[0,1,3,4,5,7,8,9];
+const decodeMap={};
+
+topLetters.split("").forEach((letter,i)=>{
+decodeMap[String(topColumns[i])]=letter;
 });
 
-middleLetters.split("").forEach((letter,i) => {
-  const code = "2"+i;
-  encodeMap[letter] = code;
-  decodeMap[code] = letter;
+middleLetters.split("").forEach((letter,i)=>{
+decodeMap["2"+i]=letter;
 });
 
-bottomLetters.split("").forEach((letter,i) => {
-  const code = "6"+i;
-  encodeMap[letter] = code;
-  decodeMap[code] = letter;
+bottomLetters.split("").forEach((letter,i)=>{
+decodeMap["6"+i]=letter;
 });
 
-// Remove spaces and punctuation, encode letters,
-// then apply repeating numeric key modulo 10.
+function vicDecrypt(ciphertext){
 
-function vicEncrypt(message) {
-  const clean = message.toUpperCase().replace(/[^A-Z]/g,"");
-  let digits = "";
+if(!/^\d+$/.test(ciphertext))return "";
 
-  for (const letter of clean) {
-    if (!encodeMap[letter]) return "";
-    digits += encodeMap[letter];
-  }
+const digits=[...ciphertext].map((d,i)=>
+(Number(d)-Number(numericKey[i%5])+10)%10
+).join("");
 
-  return [...digits].map((digit,i) =>
-    (Number(digit)+Number(numericKey[i%5]))%10
-  ).join("");
+let result="";
+let i=0;
+
+while(i<digits.length){
+
+let code;
+
+if(digits[i]==="2"||digits[i]==="6"){
+if(i+1>=digits.length)return "";
+code=digits.slice(i,i+2);
+i+=2;
+}else{
+code=digits[i];
+i++;
 }
 
-// Reverse numerical over-encryption and decode.
+if(!Object.prototype.hasOwnProperty.call(decodeMap,code))return "";
 
-function vicDecrypt(ciphertext) {
-  if (!/^\d+$/.test(ciphertext)) return "";
-
-  const digits = [...ciphertext].map((digit,i) =>
-    (Number(digit)-Number(numericKey[i%5])+10)%10
-  ).join("");
-
-  let result = "";
-  let i = 0;
-
-  while (i < digits.length) {
-    let code;
-
-    if (digits[i] === "2" || digits[i] === "6") {
-      if (i+1 >= digits.length) return "";
-      code = digits.slice(i,i+2);
-      i += 2;
-    } else {
-      code = digits[i];
-      i++;
-    }
-
-    if (!decodeMap[code]) return "";
-    result += decodeMap[code];
-  }
-
-  return result;
+result+=decodeMap[code];
 }
 
-// CHECK ANSWER
-
-function solveCipher() {
-  const answer = document.getElementById("cipherAnswer")
-    .value.toUpperCase().replace(/[^A-Z]/g,"");
-
-  const decoded = vicDecrypt("735363154988919556171383841");
-
-  if (answer && answer === decoded &&
-      decoded === "MEETTHOMASATMIDNIGHT") {
-
-    document.getElementById("cipherResult").textContent =
-      "ACCESS GRANTED. MESSAGE DECODED.";
-
-    document.getElementById("victory").classList.remove("hidden");
-
-  } else {
-    document.getElementById("cipherResult").textContent =
-      "ACCESS DENIED. CHECK YOUR KEY AND CLUES.";
-  }
+return result;
 }
+
+function solveCipher(){
+
+const answer=$("cipherAnswer").value
+.toUpperCase().replace(/[^A-Z]/g,"");
+
+const decoded=vicDecrypt("735363154988919556171383841");
+
+if(answer&&answer===decoded&&decoded==="MEETTHOMASATMIDNIGHT"){
+
+$("cipherResult").textContent="ACCESS GRANTED. MESSAGE DECODED.";
+$("victory").classList.remove("hidden");
+
+log("VIC cipher solved. Agent identity verified.");
+
+}else{
+
+$("cipherResult").textContent="ACCESS DENIED. CHECK YOUR KEY AND CLUES.";
+
+}
+}
+
+// SYSTEM FAILURE SYSTEM
+
+let faultsFixed=0;
+let faultCount=0;
+let nextFaultTimer=null;
+let faultActive=false;
+
+const faultTypes=[
+
+{
+title:"DATABASE CONNECTION LOST",
+description:"The database has stopped responding. Reconnect the network by entering the recovery code shown below.",
+type:"code"
+},
+
+{
+title:"POWER GRID INSTABILITY",
+description:"Power output is fluctuating. Select three values that add up to 15.",
+type:"sum",
+values:[4,7,8,2,5]
+},
+
+{
+title:"SECURITY FIREWALL BREACH",
+description:"An unauthorized process has entered the system. Identify the access key containing exactly two numbers.",
+type:"odd",
+values:["ALPHA7","BETA42","GAMMA9","DELTA5"]
+},
+
+{
+title:"MEMORY CACHE CORRUPTION",
+description:"The memory index is scrambled. Enter the missing number: 3, 6, 12, 24, __.",
+type:"number"
+}
+
+];
+
+function log(message){
+
+const p=document.createElement("p");
+
+p.textContent="["+
+new Date().toLocaleTimeString()+
+"] "+message;
+
+$("logEntries").appendChild(p);
+
+}
+
+// RANDOM TIMING
+
+function scheduleFault(){
+
+clearTimeout(nextFaultTimer);
+
+nextFaultTimer=setTimeout(
+triggerFault,
+35000+Math.random()*60000
+);
+
+}
+
+// TRIGGER FAILURE
+
+function triggerFault(){
+
+if(faultActive){
+scheduleFault();
+return;
+}
+
+faultActive=true;
+faultCount++;
+
+const fault=faultTypes[
+Math.floor(Math.random()*faultTypes.length)
+];
+
+$("systemAlert").classList.remove("hidden");
+
+$("alertTitle").textContent=fault.title;
+$("faultDescription").textContent=fault.description;
+
+$("eventStatus").textContent="";
+$("repairArea").innerHTML="";
+
+$("headerStatus").textContent=
+"● SYSTEM DEGRADED // REPAIR REQUIRED";
+
+$("headerStatus").className="warning";
+
+$("monitorText").textContent=
+"WARNING: "+fault.title;
+
+log("SYSTEM FAULT "+faultCount+": "+fault.title);
+
+buildRepair(fault);
+
+}
+
+// BUILD REPAIR CHALLENGE
+
+function buildRepair(fault){
+
+const area=$("repairArea");
+
+if(fault.type==="code"){
+
+area.innerHTML=`
+<label>NETWORK RECOVERY CODE</label>
+<input id="repairInput" placeholder="ENTER RECOVERY CODE">
+<button id="repairButton">RESTORE CONNECTION</button>
+`;
+
+$("repairButton").onclick=()=>{
+checkRepair(
+$("repairInput").value.trim().toUpperCase()==="GREEN-42"
+);
+};
+
+}
+
+else if(fault.type==="sum"){
+
+area.innerHTML=`
+<p><strong>Select exactly three numbers.</strong></p>
+<div id="sumChoices"></div>
+<p id="sumTotal">TOTAL: 0 / 15</p>
+<button id="repairButton" disabled>
+STABILIZE POWER GRID
+</button>
+`;
+
+let selected=[];
+
+fault.values.forEach(v=>{
+
+const b=document.createElement("button");
+b.textContent=v;
+
+b.onclick=()=>{
+
+if(selected.includes(v)){
+selected=selected.filter(x=>x!==v);
+}else if(selected.length<3){
+selected.push(v);
+}
+
+b.style.background=selected.includes(v)
+?"#39734f":"#173b2d";
+
+$("sumTotal").textContent=
+"TOTAL: "+selected.reduce((a,x)=>a+x,0)+" / 15";
+
+$("repairButton").disabled=selected.length!==3;
+
+};
+
+$("sumChoices").appendChild(b);
+
+});
+
+$("repairButton").onclick=()=>{
+
+checkRepair(
+selected.length===3&&
+selected.reduce((a,x)=>a+x,0)===15
+);
+
+};
+
+}
+
+else if(fault.type==="odd"){
+
+area.innerHTML=`
+<p><strong>Select the correct access key.</strong></p>
+<div id="oddChoices"></div>
+`;
+
+fault.values.forEach(v=>{
+
+const b=document.createElement("button");
+b.textContent=v;
+
+b.onclick=()=>checkRepair(v==="BETA42");
+
+$("oddChoices").appendChild(b);
+
+});
+
+}
+
+else{
+
+area.innerHTML=`
+<label>MISSING SEQUENCE NUMBER</label>
+<input id="repairInput" type="number" placeholder="ENTER NUMBER">
+<button id="repairButton">REBUILD MEMORY INDEX</button>
+`;
+
+$("repairButton").onclick=()=>{
+
+checkRepair($("repairInput").value.trim()==="48");
+
+};
+
+}
+
+}
+
+// CHECK REPAIR
+
+function checkRepair(correct){
+
+if(correct){
+
+$("eventStatus").textContent=
+"REPAIR ACCEPTED. SYSTEM RESTORATION IN PROGRESS...";
+
+$("eventStatus").className="status";
+
+$("repairArea").querySelectorAll("button,input")
+.forEach(el=>el.disabled=true);
+
+setTimeout(()=>{
+
+$("systemAlert").classList.add("hidden");
+
+faultActive=false;
+faultsFixed++;
+
+$("headerStatus").textContent="● SYSTEM ONLINE";
+$("headerStatus").className="status";
+
+$("monitorText").textContent=
+"All systems operational. Faults repaired: "+faultsFixed+".";
+
+$("securityStatus").textContent=
+"SYSTEM OPERATIONAL. "+faultsFixed+" FAULT(S) REPAIRED.";
+
+log("SYSTEM RESTORED. Fault repaired by agent.");
+
+scheduleFault();
+
+},1100);
+
+}else{
+
+$("eventStatus").textContent=
+"REPAIR FAILED. CHECK THE DATA AND TRY AGAIN.";
+
+$("eventStatus").className="warning";
+
+}
+
+}
+
+// FIRST RANDOM FAILURE
+
+scheduleFault();
 
 </script>
-
 </body>
 </html>

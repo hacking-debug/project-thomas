@@ -1,31 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROJECT THOMAS</title>
+
 <style>
 *{box-sizing:border-box}
-:root{--green:#54e39a;--bright:#70f0a9;--bg:#080e14;--panel:#121e28;--line:#285b43}
-body{background:var(--bg);color:#dce8e8;font-family:Consolas,monospace;padding:20px;max-width:950px;margin:auto}
+
+:root{
+--green:#54e39a;
+--bright:#70f0a9;
+--bg:#080e14;
+--panel:#121e28;
+--line:#285b43;
+}
+
+body{
+background:var(--bg);
+color:#dce8e8;
+font-family:Consolas,monospace;
+padding:20px;
+max-width:950px;
+margin:auto;
+}
+
 h1,h2{color:var(--green);letter-spacing:2px}
 h3{color:var(--bright)}
-header{border-bottom:1px solid var(--green);padding-bottom:18px}
-.card{background:var(--panel);border:1px solid var(--line);padding:20px;margin:18px 0;border-radius:8px}
-.panel{background:#09151c;border-left:3px solid var(--green);padding:15px;margin-top:15px}
-button{background:#173b2d;color:var(--bright);border:1px solid var(--green);padding:12px;margin:5px 3px;cursor:pointer;font-family:inherit;border-radius:4px}
+
+header{
+border-bottom:1px solid var(--green);
+padding-bottom:18px;
+}
+
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+padding:20px;
+margin:18px 0;
+border-radius:8px;
+}
+
+.panel{
+background:#09151c;
+border-left:3px solid var(--green);
+padding:15px;
+margin-top:15px;
+}
+
+button{
+background:#173b2d;
+color:var(--bright);
+border:1px solid var(--green);
+padding:12px;
+margin:5px 3px;
+cursor:pointer;
+font-family:inherit;
+border-radius:4px;
+}
+
 button:hover{background:#285c43}
-button:disabled{opacity:.45;cursor:not-allowed}
-input{display:block;background:var(--bg);color:var(--bright);border:1px solid var(--green);padding:12px;font-family:inherit;width:100%;max-width:500px;margin:10px 0}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0}
+button:disabled{opacity:.45}
+
+input{
+display:block;
+background:var(--bg);
+color:var(--bright);
+border:1px solid var(--green);
+padding:12px;
+font-family:inherit;
+width:100%;
+max-width:500px;
+margin:10px 0;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:5px;
+margin:20px 0;
+}
+
 nav button{flex:1}
+
 .hidden{display:none!important}
 .status{color:var(--green)}
 .warning{color:#e6c66b}
 .muted{color:#8da9a0;font-size:12px}
-footer{text-align:center;color:var(--green);border-top:1px solid var(--line);padding:20px;margin-top:30px}
-#systemAlert{position:fixed;inset:0;background:#020609ed;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
-.alertBox{width:min(600px,100%);background:#101b22;border:2px solid #e6c66b;padding:24px;border-radius:8px;box-shadow:0 0 35px #e6c66b33}
+
+footer{
+text-align:center;
+color:var(--green);
+border-top:1px solid var(--line);
+padding:20px;
+margin-top:30px;
+}
+
+#systemAlert{
+position:fixed;
+inset:0;
+background:#020609ed;
+z-index:1000;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+.alertBox{
+width:min(600px,100%);
+background:#101b22;
+border:2px solid #e6c66b;
+padding:24px;
+border-radius:8px;
+}
+
 .alertBox h2{color:#e6c66b}
-.alertBox input{max-width:100%}
-@media(max-width:600px){body{padding:12px}.card{padding:14px}}
+
+/* SECRET CHRISTMAS TAKEOVER */
+
+#communistTakeover{
+position:fixed;
+inset:0;
+z-index:99999;
+background:#790000;
+color:white;
+display:none;
+overflow:auto;
+text-align:center;
+padding:20px;
+font-family:Georgia,serif;
+}
+
+#communistTakeover.active{
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.takeoverBox{
+width:min(750px,100%);
+border:7px double gold;
+padding:30px;
+background:#a00000;
+box-shadow:0 0 60px black;
+animation:appear .6s;
+}
+
+@keyframes appear{
+from{transform:scale(.2) rotate(-5deg);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+.sovietTitle{
+font-size:clamp(30px,7vw,65px);
+color:#ffdf55;
+text-shadow:4px 4px black;
+font-weight:bold;
+}
+
+.star{
+font-size:65px;
+color:gold;
+}
+
+.snow{
+position:fixed;
+top:-20px;
+color:white;
+pointer-events:none;
+animation:fall linear forwards;
+z-index:100000;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+.redButton{
+background:#650000;
+border:2px solid gold;
+color:white;
+font-size:16px;
+padding:15px;
+}
+
+.redButton:hover{background:#b00000}
+
+@media(max-width:600px){
+body{padding:12px}
+.card{padding:14px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -47,14 +216,19 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 <button onclick="openSection('logs')">LOGS</button>
 </nav>
 
+<!-- HOME -->
+
 <section id="home">
 <div class="card">
 <h2>MISSION CONTROL</h2>
 <p>Welcome to your personal technology headquarters.</p>
+
 <p class="status">DATABASE: ACTIVE</p>
 <p class="status">SECURITY: ENABLED</p>
 <p class="status">AGENT STATUS: AUTHORIZED</p>
+
 <h3>AVAILABLE DEPARTMENTS</h3>
+
 <button onclick="openSection('files')">ACCESS FILES</button>
 <button onclick="openSection('lab')">ENTER LAB</button>
 <button onclick="openSection('cipher')">START CIPHER MISSION</button>
@@ -69,15 +243,16 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 <div class="panel">
 <h3>LIVE SYSTEM MONITOR</h3>
 <p id="monitorText" class="status">All systems functioning normally.</p>
-<p class="muted">SYSTEM FAULTS MAY OCCUR WITHOUT WARNING. AGENT REPAIR REQUIRED.</p>
+<p class="muted">SYSTEM FAULTS MAY OCCUR WITHOUT WARNING.</p>
 </div>
 </div>
 </section>
 
+<!-- FILES -->
+
 <section id="files" class="hidden">
 <div class="card">
 <h2>01 // SYSTEM FILES</h2>
-<p>Three classified documents have been recovered.</p>
 
 <button onclick="showFile('file001')">FILE 001</button>
 <button onclick="showFile('file002')">FILE 002</button>
@@ -85,22 +260,20 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 
 <div id="file001" class="panel hidden">
 <h3>FILE 001 // TECHNOLOGY</h3>
-<p>CLASSIFICATION: LEVEL 1</p>
-<p>Technology is the application of scientific knowledge to solve problems and create useful tools. It has transformed communication, transportation and scientific discovery.</p>
+<p>Technology is the application of scientific knowledge to solve problems and create useful tools.</p>
 <button onclick="show('question001')">TEST YOUR KNOWLEDGE</button>
 <div id="question001" class="hidden">
 <p>Which is an example of technology?</p>
-<button onclick="quiz('correct001',false)">A. A natural river</button>
-<button onclick="quiz('correct001',true)">B. A computer</button>
-<button onclick="quiz('correct001',false)">C. A mountain</button>
+<button onclick="quiz('correct001',false)">A natural river</button>
+<button onclick="quiz('correct001',true)">A computer</button>
+<button onclick="quiz('correct001',false)">A mountain</button>
 <p id="correct001" class="status"></p>
 </div>
 </div>
 
 <div id="file002" class="panel hidden">
 <h3>FILE 002 // ARTIFICIAL INTELLIGENCE</h3>
-<p>CLASSIFICATION: LEVEL 2</p>
-<p>Artificial Intelligence allows computers to perform tasks that normally require human intelligence. AI can recognize patterns, analyze information and solve complex problems.</p>
+<p>Artificial Intelligence allows computers to perform tasks that normally require human intelligence.</p>
 <button onclick="show('question002')">TEST YOUR KNOWLEDGE</button>
 <div id="question002" class="hidden">
 <p>What does AI stand for?</p>
@@ -113,8 +286,7 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 
 <div id="file003" class="panel hidden">
 <h3>FILE 003 // COMPUTER SYSTEMS</h3>
-<p>CLASSIFICATION: LEVEL 3</p>
-<p>A computer system combines hardware and software to process information. Hardware is the physical equipment. Software provides the instructions.</p>
+<p>A computer system combines hardware and software to process information.</p>
 <button onclick="show('question003')">TEST YOUR KNOWLEDGE</button>
 <div id="question003" class="hidden">
 <p>Which is hardware?</p>
@@ -127,23 +299,20 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 </div>
 </section>
 
+<!-- DIGITAL LAB -->
+
 <section id="lab" class="hidden">
 <div class="card">
 <h2>02 // DIGITAL LAB</h2>
-<p>Experiment with codes and digital technology.</p>
 
 <h3>EXPERIMENT 001 // CAESAR CODE MACHINE</h3>
 <p>Enter a message and shift its letters by three places.</p>
 <input id="labInput" placeholder="Enter a message">
 <button onclick="labCode(3)">ENCRYPT</button>
 <button onclick="labCode(-3)">DECRYPT</button>
-<div class="panel">
-<p>OUTPUT:</p>
 <p id="labOutput" class="status">AWAITING INPUT...</p>
-</div>
 
 <h3>EXPERIMENT 002 // NUMBER DETECTOR</h3>
-<p>Enter a number to discover whether it is prime.</p>
 <input id="primeInput" type="number" placeholder="Enter a number">
 <button onclick="checkPrime()">ANALYZE NUMBER</button>
 <p id="primeOutput" class="status"></p>
@@ -154,30 +323,25 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 </div>
 </section>
 
+<!-- VIC CIPHER -->
+
 <section id="cipher" class="hidden">
 <div class="card">
 <h2>03 // VIC CIPHER CHALLENGE</h2>
 <p class="warning">CLASSIFICATION: TOP SECRET</p>
-<p>An intercepted numerical message has been recovered.</p>
 
 <div class="panel">
 <h3>INTERCEPTED MESSAGE</h3>
-<h2 style="letter-spacing:3px;overflow-wrap:anywhere">
-735363154988919556171383841
-</h2>
-<p class="muted">ENCRYPTED NUMERICAL TRANSMISSION</p>
+<h2>735363154988919556171383841</h2>
 </div>
 
 <h3>YOUR KEYCARD</h3>
-<p>A separate keycard has been recovered. Its information is required to decode the message.</p>
 <button onclick="show('keycard')">OPEN KEYCARD</button>
 
 <div id="keycard" class="panel hidden">
-<h3>AGENT KEYCARD</h3>
 <p>KEYWORD: <strong>THOMAS</strong></p>
 <p>NUMERIC KEY: <strong>31415</strong></p>
 <p>ROW IDENTIFIERS: <strong>2 AND 6</strong></p>
-<p class="muted">KEEP THIS KEYCARD AVAILABLE DURING DECRYPTION.</p>
 </div>
 
 <h3>MISSION CLUES</h3>
@@ -186,22 +350,18 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 <button onclick="show('clue3')">CLUE 003</button>
 
 <div id="clue1" class="panel hidden">
-<h3>CLUE 001 // THE ALPHABET</h3>
-<p>The keyword THOMAS is used to create a mixed alphabet. Write THOMAS first, then add the remaining unused letters of the alphabet.</p>
+<p>Write THOMAS first, then add the remaining unused letters of the alphabet.</p>
 </div>
 
 <div id="clue2" class="panel hidden">
-<h3>CLUE 002 // THE CHECKERBOARD</h3>
-<p>The first row has eight letters and two empty spaces. The empty columns are numbered 2 and 6. The next two rows begin with the identifiers 2 and 6.</p>
+<p>The first row has eight letters and two empty spaces. The empty columns are 2 and 6.</p>
 </div>
 
 <div id="clue3" class="panel hidden">
-<h3>CLUE 003 // NUMERICAL KEY</h3>
-<p>First reverse the numerical over-encryption. Subtract the repeating key digits 31415, one digit at a time, using modulo 10. Then use the checkerboard to convert the numbers back into letters.</p>
+<p>Subtract the repeating key digits 31415 using modulo 10, then decode using the checkerboard.</p>
 </div>
 
 <h3>DECRYPTION TERMINAL</h3>
-<p>Enter the decoded message below. Ignore spaces between words.</p>
 <input id="cipherAnswer" placeholder="ENTER DECODED MESSAGE">
 <button onclick="solveCipher()">SUBMIT SOLUTION</button>
 <p id="cipherResult" class="status"></p>
@@ -209,20 +369,19 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 <div id="victory" class="panel hidden">
 <h2>ACCESS GRANTED</h2>
 <h3>MISSION SUCCESSFUL, AGENT.</h3>
-<p>You have successfully decoded the intercepted message.</p>
-<hr>
 <h2>🎄 MERRY CHRISTMAS, THOMAS! 🎄</h2>
 <p>Congratulations! You cracked the code.</p>
-<p>Thank you for being an amazing agent.</p>
 <p class="status">MISSION COMPLETE.</p>
 </div>
 </div>
 </section>
 
+<!-- LOGS -->
+
 <section id="logs" class="hidden">
 <div class="card">
 <h2>04 // SYSTEM LOGS</h2>
-<p>Official records of Project Thomas.</p>
+
 <button onclick="show('records')">OPEN RECORDS</button>
 
 <div id="records" class="panel hidden">
@@ -234,10 +393,10 @@ footer{text-align:center;color:var(--green);border-top:1px solid var(--line);pad
 <p>[23/12/2026] Security systems activated.</p>
 <p>[24/12/2026] Special delivery scheduled.</p>
 </div>
-<p class="status">END OF RECORDS.</p>
 </div>
 
 <button onclick="show('security')">SECURITY REPORT</button>
+
 <div id="security" class="panel hidden">
 <h3>SECURITY REPORT</h3>
 <p>Database: Operational</p>
@@ -253,23 +412,97 @@ PROJECT THOMAS // 2026
 <p>END OF TRANSMISSION</p>
 </footer>
 
-<!-- SYSTEM FAILURE POPUP -->
-<div id="systemAlert" class="hidden" role="dialog" aria-modal="true">
+<!-- RANDOM SYSTEM FAILURE -->
+
+<div id="systemAlert" class="hidden">
 <div class="alertBox">
-<p class="warning">⚠ PRIORITY SYSTEM ALERT // AGENT ACTION REQUIRED</p>
+<p class="warning">⚠ PRIORITY SYSTEM ALERT</p>
 <h2 id="alertTitle">SYSTEM FAILURE DETECTED</h2>
 <p id="faultDescription"></p>
 <div id="repairArea"></div>
 <p id="eventStatus" class="warning"></p>
-<p class="muted">Repair the fault to restore normal operation.</p>
+</div>
+</div>
+
+<!-- SECRET CHRISTMAS TAKEOVER -->
+
+<div id="communistTakeover">
+<div class="takeoverBox">
+
+<div class="star">★</div>
+
+<h1 class="sovietTitle">
+THE GREAT CHRISTMAS REVOLUTION
+</h1>
+
+<h2 style="color:white">
+COMRADE THOMAS!
+</h2>
+
+<p style="font-size:22px;color:#ffdf55">
+THE NORTH POLE HAS BEEN NATIONALIZED.
+</p>
+
+<hr style="border:2px solid gold">
+
+<h2 style="color:white">
+EMERGENCY DECREE No. 1225
+</h2>
+
+<p style="font-size:18px">
+BY ORDER OF THE SUPREME CHRISTMAS COUNCIL:
+</p>
+
+<p>
+1. ALL PRESENTS NOW BELONG TO THE COLLECTIVE.
+</p>
+
+<p>
+2. SANTA CLAUS HAS BEEN APPOINTED MINISTER OF WINTER.
+</p>
+
+<p>
+3. ALL CHRISTMAS COOKIES SHALL BE DISTRIBUTED EQUALLY.
+</p>
+
+<p>
+4. THE CHRISTMAS TREE IS NOW STATE PROPERTY.
+</p>
+
+<p>
+5. RUDOLPH HAS BEEN PROMOTED TO GENERAL SECRETARY.
+</p>
+
+<hr style="border:2px solid gold">
+
+<h1 style="color:#ffdf55">
+☭ MERRY COMMUNIST CHRISTMAS ☭
+</h1>
+
+<h2 style="color:white">
+WORKERS OF THE NORTH POLE, UNITE!
+</h2>
+
+<div class="star">★ ★ ★</div>
+
+<p style="font-size:12px">
+PROJECT THOMAS HAS BEEN ABSORBED BY THE CHRISTMAS PEOPLE'S REPUBLIC.
+</p>
+
+<button class="redButton" onclick="acknowledgeRevolution()">
+I ACCEPT THE CHRISTMAS DECREE
+</button>
+
+<p id="revolutionMessage"></p>
+
 </div>
 </div>
 
 <script>
 
-// NAVIGATION
+// BASIC FUNCTIONS
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function openSection(id){
 document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
@@ -286,15 +519,13 @@ function showFile(id){
 $(id).classList.remove("hidden");
 }
 
-// QUIZZES
-
-function quiz(resultId,correct){
-$(resultId).textContent=correct
+function quiz(id,correct){
+$(id).textContent=correct
 ?"CORRECT. KNOWLEDGE VERIFIED."
 :"INCORRECT. TRY AGAIN.";
 }
 
-// CAESAR CODE
+// CAESAR CIPHER
 
 function labCode(shift){
 const message=$("labInput").value;
@@ -312,7 +543,7 @@ return String.fromCharCode(
 });
 }
 
-// PRIME NUMBER DETECTOR
+// PRIME DETECTOR
 
 function checkPrime(){
 const raw=$("primeInput").value;
@@ -359,16 +590,16 @@ const bottomLetters=mixedAlphabet.slice(18,26);
 const topColumns=[0,1,3,4,5,7,8,9];
 const decodeMap={};
 
-topLetters.split("").forEach((letter,i)=>{
-decodeMap[String(topColumns[i])]=letter;
+topLetters.split("").forEach((l,i)=>{
+decodeMap[String(topColumns[i])]=l;
 });
 
-middleLetters.split("").forEach((letter,i)=>{
-decodeMap["2"+i]=letter;
+middleLetters.split("").forEach((l,i)=>{
+decodeMap["2"+i]=l;
 });
 
-bottomLetters.split("").forEach((letter,i)=>{
-decodeMap["6"+i]=letter;
+bottomLetters.split("").forEach((l,i)=>{
+decodeMap["6"+i]=l;
 });
 
 function vicDecrypt(ciphertext){
@@ -379,8 +610,7 @@ const digits=[...ciphertext].map((d,i)=>
 (Number(d)-Number(numericKey[i%5])+10)%10
 ).join("");
 
-let result="";
-let i=0;
+let result="",i=0;
 
 while(i<digits.length){
 
@@ -412,88 +642,74 @@ const decoded=vicDecrypt("735363154988919556171383841");
 
 if(answer&&answer===decoded&&decoded==="MEETTHOMASATMIDNIGHT"){
 
-$("cipherResult").textContent="ACCESS GRANTED. MESSAGE DECODED.";
+$("cipherResult").textContent="ACCESS GRANTED.";
 $("victory").classList.remove("hidden");
 
-log("VIC cipher solved. Agent identity verified.");
+log("VIC cipher solved.");
 
 }else{
 
-$("cipherResult").textContent="ACCESS DENIED. CHECK YOUR KEY AND CLUES.";
+$("cipherResult").textContent="ACCESS DENIED. TRY AGAIN.";
 
 }
 }
 
-// SYSTEM FAILURE SYSTEM
+// LOGGING
+
+function log(message){
+const p=document.createElement("p");
+p.textContent="["+new Date().toLocaleTimeString()+"] "+message;
+$("logEntries").appendChild(p);
+}
+
+// RANDOM SYSTEM FAILURES
 
 let faultsFixed=0;
 let faultCount=0;
-let nextFaultTimer=null;
 let faultActive=false;
+let nextFaultTimer;
 
 const faultTypes=[
 
 {
 title:"DATABASE CONNECTION LOST",
-description:"The database has stopped responding. Reconnect the network by entering the recovery code shown below.",
+description:"Enter the network recovery code.",
 type:"code"
 },
 
 {
 title:"POWER GRID INSTABILITY",
-description:"Power output is fluctuating. Select three values that add up to 15.",
+description:"Select three numbers that add up to 15.",
 type:"sum",
 values:[4,7,8,2,5]
 },
 
 {
 title:"SECURITY FIREWALL BREACH",
-description:"An unauthorized process has entered the system. Identify the access key containing exactly two numbers.",
+description:"Identify the access key containing exactly two numbers.",
 type:"odd",
 values:["ALPHA7","BETA42","GAMMA9","DELTA5"]
 },
 
 {
 title:"MEMORY CACHE CORRUPTION",
-description:"The memory index is scrambled. Enter the missing number: 3, 6, 12, 24, __.",
+description:"Complete the sequence: 3, 6, 12, 24, __.",
 type:"number"
 }
 
 ];
 
-function log(message){
-
-const p=document.createElement("p");
-
-p.textContent="["+
-new Date().toLocaleTimeString()+
-"] "+message;
-
-$("logEntries").appendChild(p);
-
-}
-
-// RANDOM TIMING
-
 function scheduleFault(){
-
 clearTimeout(nextFaultTimer);
-
 nextFaultTimer=setTimeout(
 triggerFault,
 35000+Math.random()*60000
 );
-
 }
-
-// TRIGGER FAILURE
 
 function triggerFault(){
 
-if(faultActive){
-scheduleFault();
-return;
-}
+if(faultActive)return;
 
 faultActive=true;
 faultCount++;
@@ -503,28 +719,20 @@ Math.floor(Math.random()*faultTypes.length)
 ];
 
 $("systemAlert").classList.remove("hidden");
-
 $("alertTitle").textContent=fault.title;
 $("faultDescription").textContent=fault.description;
-
 $("eventStatus").textContent="";
 $("repairArea").innerHTML="";
 
-$("headerStatus").textContent=
-"● SYSTEM DEGRADED // REPAIR REQUIRED";
-
+$("headerStatus").textContent="● SYSTEM DEGRADED";
 $("headerStatus").className="warning";
 
-$("monitorText").textContent=
-"WARNING: "+fault.title;
+$("monitorText").textContent="WARNING: "+fault.title;
 
-log("SYSTEM FAULT "+faultCount+": "+fault.title);
+log("SYSTEM FAULT: "+fault.title);
 
 buildRepair(fault);
-
 }
-
-// BUILD REPAIR CHALLENGE
 
 function buildRepair(fault){
 
@@ -533,7 +741,6 @@ const area=$("repairArea");
 if(fault.type==="code"){
 
 area.innerHTML=`
-<label>NETWORK RECOVERY CODE</label>
 <input id="repairInput" placeholder="ENTER RECOVERY CODE">
 <button id="repairButton">RESTORE CONNECTION</button>
 `;
@@ -549,12 +756,10 @@ $("repairInput").value.trim().toUpperCase()==="GREEN-42"
 else if(fault.type==="sum"){
 
 area.innerHTML=`
-<p><strong>Select exactly three numbers.</strong></p>
+<p>Select exactly three numbers.</p>
 <div id="sumChoices"></div>
 <p id="sumTotal">TOTAL: 0 / 15</p>
-<button id="repairButton" disabled>
-STABILIZE POWER GRID
-</button>
+<button id="repairButton" disabled>STABILIZE POWER GRID</button>
 `;
 
 let selected=[];
@@ -576,7 +781,7 @@ b.style.background=selected.includes(v)
 ?"#39734f":"#173b2d";
 
 $("sumTotal").textContent=
-"TOTAL: "+selected.reduce((a,x)=>a+x,0)+" / 15";
+"TOTAL: "+selected.reduce((a,x)=>a+x,0);
 
 $("repairButton").disabled=selected.length!==3;
 
@@ -587,28 +792,22 @@ $("sumChoices").appendChild(b);
 });
 
 $("repairButton").onclick=()=>{
-
 checkRepair(
 selected.length===3&&
 selected.reduce((a,x)=>a+x,0)===15
 );
-
 };
 
 }
 
 else if(fault.type==="odd"){
 
-area.innerHTML=`
-<p><strong>Select the correct access key.</strong></p>
-<div id="oddChoices"></div>
-`;
+area.innerHTML="<div id='oddChoices'></div>";
 
 fault.values.forEach(v=>{
 
 const b=document.createElement("button");
 b.textContent=v;
-
 b.onclick=()=>checkRepair(v==="BETA42");
 
 $("oddChoices").appendChild(b);
@@ -620,39 +819,28 @@ $("oddChoices").appendChild(b);
 else{
 
 area.innerHTML=`
-<label>MISSING SEQUENCE NUMBER</label>
 <input id="repairInput" type="number" placeholder="ENTER NUMBER">
 <button id="repairButton">REBUILD MEMORY INDEX</button>
 `;
 
 $("repairButton").onclick=()=>{
-
 checkRepair($("repairInput").value.trim()==="48");
-
 };
 
 }
-
 }
-
-// CHECK REPAIR
 
 function checkRepair(correct){
 
 if(correct){
 
-$("eventStatus").textContent=
-"REPAIR ACCEPTED. SYSTEM RESTORATION IN PROGRESS...";
-
-$("eventStatus").className="status";
-
+$("eventStatus").textContent="REPAIR ACCEPTED. RESTORING SYSTEM...";
 $("repairArea").querySelectorAll("button,input")
 .forEach(el=>el.disabled=true);
 
 setTimeout(()=>{
 
 $("systemAlert").classList.add("hidden");
-
 faultActive=false;
 faultsFixed++;
 
@@ -660,12 +848,12 @@ $("headerStatus").textContent="● SYSTEM ONLINE";
 $("headerStatus").className="status";
 
 $("monitorText").textContent=
-"All systems operational. Faults repaired: "+faultsFixed+".";
+"All systems operational. Repairs: "+faultsFixed;
 
 $("securityStatus").textContent=
-"SYSTEM OPERATIONAL. "+faultsFixed+" FAULT(S) REPAIRED.";
+faultsFixed+" SYSTEM FAULTS REPAIRED.";
 
-log("SYSTEM RESTORED. Fault repaired by agent.");
+log("SYSTEM RESTORED. AGENT ACTION VERIFIED.");
 
 scheduleFault();
 
@@ -673,16 +861,112 @@ scheduleFault();
 
 }else{
 
-$("eventStatus").textContent=
-"REPAIR FAILED. CHECK THE DATA AND TRY AGAIN.";
+$("eventStatus").textContent="REPAIR FAILED. TRY AGAIN.";
 
-$("eventStatus").className="warning";
+}
+}
+
+// SECRET CHRISTMAS COMMUNIST EASTER EGG
+
+let secretTriggered=false;
+let typedBuffer="";
+
+function activateRevolution(){
+
+if(secretTriggered)return;
+
+secretTriggered=true;
+
+clearTimeout(nextFaultTimer);
+
+$("systemAlert").classList.add("hidden");
+
+$("communistTakeover").classList.add("active");
+
+document.body.style.overflow="hidden";
+
+$("headerStatus").textContent="☭ SYSTEM NATIONALIZED";
+$("monitorText").textContent="CHRISTMAS PEOPLE'S REPUBLIC ACTIVE";
+
+log("CRITICAL ERROR: CHRISTMAS REVOLUTION DETECTED.");
+
+startSnow();
+
+}
+
+function startSnow(){
+
+for(let i=0;i<100;i++){
+
+const snow=document.createElement("div");
+
+snow.className="snow";
+snow.textContent=Math.random()>.5?"❄":"★";
+
+snow.style.left=Math.random()*100+"vw";
+snow.style.fontSize=(10+Math.random()*20)+"px";
+snow.style.animationDuration=(3+Math.random()*6)+"s";
+
+document.body.appendChild(snow);
+
+setTimeout(()=>snow.remove(),10000);
 
 }
 
 }
 
-// FIRST RANDOM FAILURE
+// Detect the secret word anywhere on the page.
+
+function checkSecret(value){
+
+if(secretTriggered)return;
+
+if(/communism|comunism/i.test(value)){
+activateRevolution();
+}
+
+}
+
+// Detect typing in every input, textarea and editable element.
+
+document.addEventListener("input",function(e){
+
+if(e.target.matches("input,textarea,[contenteditable='true']")){
+checkSecret(e.target.value||e.target.innerText||"");
+}
+
+});
+
+// Also detect typing across the entire website.
+
+document.addEventListener("keydown",function(e){
+
+if(secretTriggered)return;
+
+if(e.key.length===1&&/[a-z]/i.test(e.key)){
+typedBuffer+=e.key.toLowerCase();
+typedBuffer=typedBuffer.slice(-20);
+checkSecret(typedBuffer);
+}
+
+if(e.key==="Backspace"){
+typedBuffer=typedBuffer.slice(0,-1);
+}
+
+});
+
+// Secret final interaction
+
+function acknowledgeRevolution(){
+
+$("revolutionMessage").innerHTML=
+"☭ THE DECREE HAS BEEN ACCEPTED. LONG LIVE THE CHRISTMAS PEOPLE'S REPUBLIC! ☭";
+
+log("Agent accepted Christmas decree.");
+
+}
+
+// START SYSTEM
 
 scheduleFault();
 

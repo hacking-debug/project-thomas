@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROJECT THOMAS</title>
 
 <style>
@@ -18,87 +17,92 @@ body {
   margin: auto;
 }
 
-h1 {
-  color: #54e39a;
-  letter-spacing: 5px;
-  font-size: 34px;
-}
-
-h2 { color: #54e39a; }
+h1, h2 { color: #54e39a; letter-spacing: 2px; }
 h3 { color: #70f0a9; }
 
 header {
   border-bottom: 1px solid #54e39a;
-  padding-bottom: 20px;
-  margin-bottom: 25px;
-}
-
-.status {
-  color: #54e39a;
-  font-size: 13px;
+  padding-bottom: 18px;
 }
 
 .card {
   background: #121e28;
   border: 1px solid #285b43;
-  padding: 22px;
+  padding: 20px;
   margin: 18px 0;
   border-radius: 8px;
+}
+
+.panel {
+  background: #09151c;
+  border-left: 3px solid #54e39a;
+  padding: 15px;
+  margin-top: 15px;
 }
 
 button {
   background: #173b2d;
   color: #70f0a9;
   border: 1px solid #54e39a;
-  padding: 12px 16px;
-  margin: 5px;
+  padding: 12px;
+  margin: 5px 3px;
   cursor: pointer;
   font-family: inherit;
   border-radius: 4px;
 }
 
-button:hover {
-  background: #285c43;
-}
+button:hover { background: #285c43; }
 
-input {
+input, textarea {
+  display: block;
   background: #080e14;
   color: #70f0a9;
   border: 1px solid #54e39a;
   padding: 12px;
   font-family: inherit;
   width: 100%;
-  max-width: 400px;
+  max-width: 500px;
   margin: 10px 0;
 }
 
-.hidden { display: none; }
-
-.panel {
-  background: #0b151d;
-  border-left: 3px solid #54e39a;
-  padding: 15px;
-  margin-top: 15px;
-}
+textarea { min-height: 75px; }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  margin: 20px 0;
   gap: 5px;
+  margin: 20px 0;
 }
 
 nav button { flex: 1; }
 
-footer {
-  border-top: 1px solid #285b43;
-  padding-top: 20px;
-  margin-top: 30px;
-  color: #54e39a;
+.hidden { display: none !important; }
+
+.status { color: #54e39a; }
+.warning { color: #e6c66b; }
+.muted { color: #8da9a0; font-size: 12px; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 15px;
   text-align: center;
 }
 
-small { color: #8da9a0; }
+td, th {
+  border: 1px solid #285b43;
+  padding: 8px;
+}
+
+th { color: #54e39a; }
+
+footer {
+  text-align: center;
+  color: #54e39a;
+  border-top: 1px solid #285b43;
+  padding: 20px;
+  margin-top: 30px;
+}
 
 </style>
 </head>
@@ -109,19 +113,19 @@ small { color: #8da9a0; }
 <h1>PROJECT THOMAS</h1>
 <p>PERSONAL TECHNOLOGY DATABASE // 2026</p>
 <p class="status">● SYSTEM ONLINE</p>
-<p><small>AUTHORIZED PERSONNEL ONLY</small></p>
+<p class="muted">AUTHORIZED PERSONNEL ONLY</p>
 </header>
 
 <h2>WELCOME, AGENT.</h2>
 <p>You have been granted access to a restricted database.</p>
-<p>Choose a department below to begin your investigation.</p>
+<p>Select a department to begin.</p>
 
 <nav>
 <button onclick="openSection('home')">HOME</button>
-<button onclick="openSection('files')">SYSTEM FILES</button>
+<button onclick="openSection('files')">FILES</button>
 <button onclick="openSection('lab')">DIGITAL LAB</button>
-<button onclick="openSection('cipher')">CIPHER</button>
-<button onclick="openSection('logs')">SYSTEM LOGS</button>
+<button onclick="openSection('cipher')">VIC CIPHER</button>
+<button onclick="openSection('logs')">LOGS</button>
 </nav>
 
 <!-- HOME -->
@@ -130,25 +134,28 @@ small { color: #8da9a0; }
 <div class="card">
 <h2>MISSION CONTROL</h2>
 <p>Welcome to your personal technology headquarters.</p>
+
 <p class="status">DATABASE: ACTIVE</p>
 <p class="status">SECURITY: ENABLED</p>
 <p class="status">AGENT STATUS: AUTHORIZED</p>
 
 <h3>AVAILABLE DEPARTMENTS</h3>
-<ul>
-<li>01 — Classified Technology Files</li>
-<li>02 — Digital Experiments</li>
-<li>03 — Encrypted Communications</li>
-<li>04 — System Records</li>
-</ul>
 
-<button onclick="openSection('files')">
-BEGIN INVESTIGATION
-</button>
+<button onclick="openSection('files')">ACCESS FILES</button>
+<button onclick="openSection('lab')">ENTER LAB</button>
+<button onclick="openSection('cipher')">START CIPHER MISSION</button>
+<button onclick="openSection('logs')">VIEW LOGS</button>
+
+<div class="panel">
+<h3>MISSION BRIEFING</h3>
+<p>Four departments are available.</p>
+<p>Explore the database, experiment with technology and investigate an intercepted message.</p>
+<p class="status">YOUR MISSION BEGINS NOW.</p>
+</div>
 </div>
 </section>
 
-<!-- SYSTEM FILES -->
+<!-- FILES -->
 
 <section id="files" class="hidden">
 <div class="card">
@@ -163,21 +170,45 @@ BEGIN INVESTIGATION
 <h3>FILE 001 // TECHNOLOGY</h3>
 <p>CLASSIFICATION: LEVEL 1</p>
 <p>Technology is the application of scientific knowledge to solve problems and create useful tools.</p>
-<p>MISSION NOTE: Technology has transformed communication, transportation and scientific discovery.</p>
+<p>It has transformed communication, transportation and scientific discovery.</p>
+<button onclick="show('question001')">TEST YOUR KNOWLEDGE</button>
+<div id="question001" class="hidden">
+<p>Which of these is an example of technology?</p>
+<button onclick="quiz(this,'correct001',false)">A. A natural river</button>
+<button onclick="quiz(this,'correct001',true)">B. A computer</button>
+<button onclick="quiz(this,'correct001',false)">C. A mountain</button>
+<p id="correct001" class="status"></p>
+</div>
 </div>
 
 <div id="file002" class="panel hidden">
 <h3>FILE 002 // ARTIFICIAL INTELLIGENCE</h3>
 <p>CLASSIFICATION: LEVEL 2</p>
 <p>Artificial Intelligence allows computers to perform tasks that normally require human intelligence.</p>
-<p>MISSION NOTE: AI can recognize patterns, analyze information and solve complex problems.</p>
+<p>AI can recognize patterns, analyze information and solve complex problems.</p>
+<button onclick="show('question002')">TEST YOUR KNOWLEDGE</button>
+<div id="question002" class="hidden">
+<p>What does AI stand for?</p>
+<button onclick="quiz(this,'correct002',false)">Advanced Internet</button>
+<button onclick="quiz(this,'correct002',true)">Artificial Intelligence</button>
+<button onclick="quiz(this,'correct002',false)">Automated Information</button>
+<p id="correct002" class="status"></p>
+</div>
 </div>
 
 <div id="file003" class="panel hidden">
 <h3>FILE 003 // COMPUTER SYSTEMS</h3>
 <p>CLASSIFICATION: LEVEL 3</p>
 <p>A computer system combines hardware and software to process information.</p>
-<p>MISSION NOTE: Hardware is the physical equipment. Software provides the instructions.</p>
+<p>Hardware is the physical equipment. Software provides the instructions.</p>
+<button onclick="show('question003')">TEST YOUR KNOWLEDGE</button>
+<div id="question003" class="hidden">
+<p>Which is hardware?</p>
+<button onclick="quiz(this,'correct003',true)">A keyboard</button>
+<button onclick="quiz(this,'correct003',false)">A web browser</button>
+<button onclick="quiz(this,'correct003',false)">An operating system</button>
+<p id="correct003" class="status"></p>
+</div>
 </div>
 </div>
 </section>
@@ -187,124 +218,161 @@ BEGIN INVESTIGATION
 <section id="lab" class="hidden">
 <div class="card">
 <h2>02 // DIGITAL LAB</h2>
-<p>Welcome to the experimental technology laboratory.</p>
+<p>Experiment with codes and digital technology.</p>
 
-<h3>EXPERIMENT 001 // CODE MACHINE</h3>
-<p>Enter a message and the machine will encrypt it.</p>
+<h3>EXPERIMENT 001 // CAESAR CODE MACHINE</h3>
+<p>Enter a message and shift its letters by three places.</p>
 
-<input id="secretInput" placeholder="Enter your message">
+<input id="labInput" placeholder="Enter a message">
 
-<button onclick="encode()">ENCRYPT MESSAGE</button>
+<button onclick="labCode(3)">ENCRYPT</button>
+<button onclick="labCode(-3)">DECRYPT</button>
 
 <div class="panel">
 <p>OUTPUT:</p>
-<p id="encoded" class="status">Awaiting input...</p>
+<p id="labOutput" class="status">AWAITING INPUT...</p>
 </div>
 
-<h3>EXPERIMENT 002 // DECRYPTION</h3>
-<p>Enter a message encrypted with a shift of 3.</p>
+<h3>EXPERIMENT 002 // NUMBER DETECTOR</h3>
+<p>Enter a number to discover whether it is prime.</p>
 
-<input id="decodeInput" placeholder="Enter encrypted message">
+<input id="primeInput" type="number" placeholder="Enter a number">
+<button onclick="checkPrime()">ANALYZE NUMBER</button>
+<p id="primeOutput" class="status"></p>
 
-<button onclick="decode()">DECRYPT MESSAGE</button>
+<h3>EXPERIMENT 003 // RANDOM CODE GENERATOR</h3>
+<button onclick="generateCode()">GENERATE SECRET CODE</button>
+<p id="randomOutput" class="status"></p>
 
-<div class="panel">
-<p id="decoded" class="status">Awaiting input...</p>
-</div>
 </div>
 </section>
 
-<!-- CIPHER -->
+<!-- VIC CIPHER -->
 
 <section id="cipher" class="hidden">
 <div class="card">
-<h2>03 // ENCRYPTED MESSAGE</h2>
-<p>CLASSIFICATION: TOP SECRET</p>
+<h2>03 // VIC CIPHER CHALLENGE</h2>
+<p class="warning">CLASSIFICATION: TOP SECRET</p>
 
-<p>An intercepted message requires decoding.</p>
+<p>An intercepted numerical message has been recovered.</p>
 
 <div class="panel">
-<h3>ENCRYPTED MESSAGE</h3>
-<h2>PHHW PH DW PLGQLJKW</h2>
+<h3>INTERCEPTED MESSAGE</h3>
+<h2 style="letter-spacing:3px; overflow-wrap:anywhere;">
+735363154988919556171383841
+</h2>
+<p class="muted">ENCRYPTED NUMERICAL TRANSMISSION</p>
 </div>
 
-<button onclick="show('clue1')">REVEAL CLUE 001</button>
+<h3>YOUR KEYCARD</h3>
+<p>A separate keycard has been recovered. Its information is required to decode the message.</p>
+
+<button onclick="show('keycard')">OPEN KEYCARD</button>
+
+<div id="keycard" class="panel hidden">
+<h3>AGENT KEYCARD</h3>
+<p>KEYWORD: <strong>THOMAS</strong></p>
+<p>NUMERIC KEY: <strong>31415</strong></p>
+<p>ROW IDENTIFIERS: <strong>2 AND 6</strong></p>
+<p class="muted">KEEP THIS KEYCARD AVAILABLE DURING DECRYPTION.</p>
+</div>
+
+<h3>MISSION CLUES</h3>
+
+<button onclick="show('clue1')">CLUE 001</button>
+<button onclick="show('clue2')">CLUE 002</button>
+<button onclick="show('clue3')">CLUE 003</button>
 
 <div id="clue1" class="panel hidden">
-<h3>CLUE 001</h3>
-<p>The message uses a letter-shifting cipher.</p>
+<h3>CLUE 001 // THE ALPHABET</h3>
+<p>The keyword THOMAS is used to create a mixed alphabet.</p>
+<p>Write THOMAS first, then add the remaining unused letters of the alphabet.</p>
 </div>
-
-<button onclick="show('clue2')">REVEAL CLUE 002</button>
 
 <div id="clue2" class="panel hidden">
-<h3>CLUE 002</h3>
-<p>The key is 3.</p>
-<p>Each encrypted letter has been moved three places forward in the alphabet.</p>
-<p>To decode it, move each letter three places backwards.</p>
+<h3>CLUE 002 // THE CHECKERBOARD</h3>
+<p>The first row has eight letters and two empty spaces.</p>
+<p>The empty columns are numbered 2 and 6.</p>
+<p>The next two rows begin with the identifiers 2 and 6.</p>
 </div>
 
-<h3>SUBMIT YOUR SOLUTION</h3>
-<input id="answer" placeholder="Enter decoded message">
+<div id="clue3" class="panel hidden">
+<h3>CLUE 003 // NUMERICAL KEY</h3>
+<p>First reverse the numerical over-encryption.</p>
+<p>Subtract the repeating key digits 31415, one digit at a time, using modulo 10.</p>
+<p>Then use the checkerboard to convert the numbers back into letters.</p>
+</div>
 
-<button onclick="checkAnswer()">SUBMIT ANSWER</button>
+<h3>DECRYPTION TERMINAL</h3>
+<p>Enter the decoded message below. Ignore spaces between words.</p>
 
-<p id="result" class="status"></p>
+<input id="cipherAnswer" placeholder="ENTER DECODED MESSAGE">
 
-<div id="christmas" class="panel hidden">
+<button onclick="solveCipher()">SUBMIT SOLUTION</button>
+
+<p id="cipherResult" class="status"></p>
+
+<div id="victory" class="panel hidden">
 <h2>ACCESS GRANTED</h2>
-<h3>CONGRATULATIONS, AGENT!</h3>
-<p>You successfully solved the encrypted message.</p>
-
+<h3>MISSION SUCCESSFUL, AGENT.</h3>
+<p>You have successfully decoded the intercepted message.</p>
 <hr>
-
 <h2>🎄 MERRY CHRISTMAS, THOMAS! 🎄</h2>
-
-<p>Your mission is complete.</p>
-<p>We hope you enjoy your special surprise.</p>
-<p>Thank you for being an amazing agent!</p>
+<p>Congratulations! You cracked the code.</p>
+<p>Thank you for being an amazing agent.</p>
+<p class="status">MISSION COMPLETE.</p>
 </div>
 </div>
 </section>
 
-<!-- SYSTEM LOGS -->
+<!-- LOGS -->
 
 <section id="logs" class="hidden">
 <div class="card">
 <h2>04 // SYSTEM LOGS</h2>
 <p>Official records of Project Thomas.</p>
 
-<button onclick="show('logentries')">ACCESS RECORDS</button>
+<button onclick="show('records')">OPEN RECORDS</button>
 
-<div id="logentries" class="panel hidden">
+<div id="records" class="panel hidden">
 <p>[17/12/2026] Project initialized.</p>
-<p>[18/12/2026] Database created.</p>
-<p>[20/12/2026] Encryption laboratory installed.</p>
+<p>[18/12/2026] Database established.</p>
+<p>[19/12/2026] Digital laboratory activated.</p>
+<p>[20/12/2026] Encryption system installed.</p>
 <p>[23/12/2026] Security systems activated.</p>
 <p>[24/12/2026] Special delivery scheduled.</p>
 <p class="status">END OF RECORDS.</p>
+</div>
+
+<button onclick="show('security')">SECURITY REPORT</button>
+<div id="security" class="panel hidden">
+<h3>SECURITY REPORT</h3>
+<p>Database: Operational</p>
+<p>Encryption: Operational</p>
+<p>Access control: Active</p>
+<p class="status">NO SYSTEM ERRORS DETECTED.</p>
 </div>
 </div>
 </section>
 
 <footer>
-<p>PROJECT THOMAS // 2026</p>
+PROJECT THOMAS // 2026
 <p>END OF TRANSMISSION</p>
 </footer>
 
 <script>
 
-// SWITCH BETWEEN DEPARTMENTS
+// NAVIGATION
 
 function openSection(id) {
   document.querySelectorAll("section").forEach(section => {
     section.classList.add("hidden");
   });
-
   document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
 
-// SHOW AND HIDE CONTENT
+// SHOW AND HIDE
 
 function show(id) {
   document.getElementById(id).classList.toggle("hidden");
@@ -313,69 +381,172 @@ function show(id) {
 // SYSTEM FILES
 
 function showFile(id) {
-  ["file001", "file002", "file003"].forEach(file => {
+  ["file001","file002","file003"].forEach(file => {
     document.getElementById(file).classList.add("hidden");
   });
-
   document.getElementById(id).classList.remove("hidden");
 }
 
-// ENCRYPTION MACHINE
+// QUIZZES
 
-function encode() {
-  let message = document.getElementById("secretInput").value;
+function quiz(button, resultId, correct) {
+  const result = document.getElementById(resultId);
+  result.textContent = correct
+    ? "CORRECT. KNOWLEDGE VERIFIED."
+    : "INCORRECT. TRY AGAIN.";
+}
+
+// CAESAR CODE LAB
+
+function labCode(shift) {
+  const message = document.getElementById("labInput").value;
 
   if (!message.trim()) {
-    document.getElementById("encoded").textContent =
-      "ERROR: ENTER A MESSAGE FIRST.";
+    document.getElementById("labOutput").textContent =
+      "ERROR: ENTER A MESSAGE.";
     return;
   }
 
-  let result = message.replace(/[a-z]/gi, letter => {
-    let base = letter === letter.toUpperCase() ? 65 : 97;
+  const result = message.replace(/[a-z]/gi, letter => {
+    const base = letter === letter.toUpperCase() ? 65 : 97;
     return String.fromCharCode(
-      (letter.charCodeAt(0) - base + 3) % 26 + base
+      (letter.charCodeAt(0)-base+shift+26)%26+base
     );
   });
 
-  document.getElementById("encoded").textContent = result;
+  document.getElementById("labOutput").textContent = result;
 }
 
-// DECRYPTION MACHINE
+// PRIME NUMBER DETECTOR
 
-function decode() {
-  let message = document.getElementById("decodeInput").value;
+function checkPrime() {
+  const n = Number(document.getElementById("primeInput").value);
+  let prime = Number.isInteger(n) && n >= 2;
 
-  if (!message.trim()) {
-    document.getElementById("decoded").textContent =
-      "ERROR: ENTER A MESSAGE FIRST.";
-    return;
+  for (let i=2; i<=Math.sqrt(n); i++) {
+    if (n%i===0) prime = false;
   }
 
-  let result = message.replace(/[a-z]/gi, letter => {
-    let base = letter === letter.toUpperCase() ? 65 : 97;
-    return String.fromCharCode(
-      (letter.charCodeAt(0) - base + 23) % 26 + base
-    );
-  });
-
-  document.getElementById("decoded").textContent = result;
+  document.getElementById("primeOutput").textContent =
+    !Number.isInteger(n) || n<2
+    ? "ENTER AN INTEGER GREATER THAN 1."
+    : prime ? n+" IS PRIME." : n+" IS NOT PRIME.";
 }
 
-// CIPHER ANSWER
+// RANDOM CODE
 
-function checkAnswer() {
-  let answer = document.getElementById("answer")
-    .value.trim().toUpperCase().replace(/\s+/g, " ");
+function generateCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
 
-  if (answer === "MEET ME AT MIDNIGHT") {
-    document.getElementById("result").textContent =
-      "ACCESS GRANTED. WELL DONE, AGENT.";
+  for (let i=0; i<12; i++) {
+    code += chars[Math.floor(Math.random()*chars.length)];
+  }
 
-    document.getElementById("christmas").classList.remove("hidden");
+  document.getElementById("randomOutput").textContent =
+    "GENERATED CODE: "+code;
+}
+
+// VIC-STYLE STRADDLING CHECKERBOARD
+
+const keyword = "THOMAS";
+const numericKey = "31415";
+const mixedAlphabet = [...new Set(keyword + "ABCDEFGHIJKLMNOPQRSTUVWXYZ")].join("");
+
+const topLetters = mixedAlphabet.slice(0,8);
+const middleLetters = mixedAlphabet.slice(8,18);
+const bottomLetters = mixedAlphabet.slice(18,26);
+
+const topColumns = [0,1,3,4,5,7,8,9];
+
+const encodeMap = {};
+const decodeMap = {};
+
+topLetters.split("").forEach((letter,i) => {
+  const code = String(topColumns[i]);
+  encodeMap[letter] = code;
+  decodeMap[code] = letter;
+});
+
+middleLetters.split("").forEach((letter,i) => {
+  const code = "2"+i;
+  encodeMap[letter] = code;
+  decodeMap[code] = letter;
+});
+
+bottomLetters.split("").forEach((letter,i) => {
+  const code = "6"+i;
+  encodeMap[letter] = code;
+  decodeMap[code] = letter;
+});
+
+// Remove spaces and punctuation, encode letters,
+// then apply repeating numeric key modulo 10.
+
+function vicEncrypt(message) {
+  const clean = message.toUpperCase().replace(/[^A-Z]/g,"");
+  let digits = "";
+
+  for (const letter of clean) {
+    if (!encodeMap[letter]) return "";
+    digits += encodeMap[letter];
+  }
+
+  return [...digits].map((digit,i) =>
+    (Number(digit)+Number(numericKey[i%5]))%10
+  ).join("");
+}
+
+// Reverse numerical over-encryption and decode.
+
+function vicDecrypt(ciphertext) {
+  if (!/^\d+$/.test(ciphertext)) return "";
+
+  const digits = [...ciphertext].map((digit,i) =>
+    (Number(digit)-Number(numericKey[i%5])+10)%10
+  ).join("");
+
+  let result = "";
+  let i = 0;
+
+  while (i < digits.length) {
+    let code;
+
+    if (digits[i] === "2" || digits[i] === "6") {
+      if (i+1 >= digits.length) return "";
+      code = digits.slice(i,i+2);
+      i += 2;
+    } else {
+      code = digits[i];
+      i++;
+    }
+
+    if (!decodeMap[code]) return "";
+    result += decodeMap[code];
+  }
+
+  return result;
+}
+
+// CHECK ANSWER
+
+function solveCipher() {
+  const answer = document.getElementById("cipherAnswer")
+    .value.toUpperCase().replace(/[^A-Z]/g,"");
+
+  const decoded = vicDecrypt("735363154988919556171383841");
+
+  if (answer && answer === decoded &&
+      decoded === "MEETTHOMASATMIDNIGHT") {
+
+    document.getElementById("cipherResult").textContent =
+      "ACCESS GRANTED. MESSAGE DECODED.";
+
+    document.getElementById("victory").classList.remove("hidden");
+
   } else {
-    document.getElementById("result").textContent =
-      "ACCESS DENIED. REVIEW YOUR CLUES.";
+    document.getElementById("cipherResult").textContent =
+      "ACCESS DENIED. CHECK YOUR KEY AND CLUES.";
   }
 }
 

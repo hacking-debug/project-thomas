@@ -546,24 +546,28 @@ let faultQueue=[];
 const faultTypes=[
 {
 title:"DATABASE CONNECTION LOST",
-description:"The recovery code has two parts. The first is the colour shown in the SYSTEM ONLINE indicator. The second is the result of 6 × 7. Join them with a hyphen.",
+description:"The recovery code has two parts. Find the colour of the SYSTEM ONLINE indicator. Then calculate 6 × 7.",
+hint:"CLUE: The indicator is GREEN. Join the colour and the multiplication result with a hyphen.",
 type:"code"
 },
 {
 title:"POWER GRID INSTABILITY",
-description:"Select exactly THREE numbers that add up to 15. The total is displayed as you select them.",
+description:"Select exactly THREE different numbers that add up to 15. The total is displayed as you select them.",
+hint:"CLUE: Start with 8. The two remaining numbers must add up to 7.",
 type:"sum",
 values:[4,7,8,2,5]
 },
 {
 title:"SECURITY FIREWALL BREACH",
-description:"One access key contains exactly TWO digits. The other keys contain only one digit. Identify the correct key.",
+description:"One access key contains exactly TWO digits. The other keys contain only ONE digit. Identify the correct key.",
+hint:"CLUE: Count the digits in each access key. Only one key has two digits.",
 type:"odd",
 values:["ALPHA7","BETA42","GAMMA9","DELTA5"]
 },
 {
 title:"MEMORY CACHE CORRUPTION",
 description:"Complete the sequence. Each number is double the previous number: 3, 6, 12, 24, __.",
+hint:"CLUE: Take the last number in the sequence and multiply it by 2.",
 type:"number"
 }
 ];
@@ -595,7 +599,7 @@ const fault=faultQueue.pop();
 
 $("systemAlert").classList.remove("hidden");
 $("alertTitle").textContent=fault.title;
-$("faultDescription").textContent=fault.description;
+$("faultDescription").textContent=fault.description+" "+fault.hint;
 $("eventStatus").textContent="";
 $("repairArea").innerHTML="";
 
@@ -643,7 +647,7 @@ selected.push(v);
 
 b.style.background=selected.includes(v)?"#39734f":"#173b2d";
 
-$("sumTotal").textContent="TOTAL: "+selected.reduce((a,x)=>a+x,0);
+$("sumTotal").textContent="TOTAL: "+selected.reduce((a,x)=>a+x,0)+" / 15 ("+selected.length+"/3 numbers)";
 $("repairButton").disabled=selected.length!==3;
 };
 
@@ -698,7 +702,7 @@ scheduleFault();
 },1100);
 
 }else{
-$("eventStatus").textContent="REPAIR FAILED. TRY AGAIN.";
+$("eventStatus").textContent="REPAIR FAILED. CHECK THE CLUE AND TRY AGAIN.";
 }
 }
 
